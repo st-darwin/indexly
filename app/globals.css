@@ -5,8 +5,20 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
+    --breakpoint-xs: 30rem;
+
+    --font-heading: var(--font-poppins), sans-serif;
+    --font-sans: var(--font-poppins), sans-serif;
+    --font-bebas-neue: var(--font-bebas-neue), sans-serif;
+
+    --color-dark-100: #0d0f17;
+    --color-dark-300: #1a1d29;
+    --color-dark-600: #2b3044;
+    --color-light-100: #d6e0ff;
+    --color-light-300: #f4f6f8;
+    --color-light-700: #8d96b0;
+    --color-primary-admin: #2563eb;
+
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -116,14 +128,287 @@
     --sidebar-ring: oklch(0.556 0 0);
 }
 
+@utility gradient-vertical {
+    background: linear-gradient(180deg, #151926 0%, #0f121a 100%);
+}
+
+@utility gradient-gray {
+    background: linear-gradient(270deg, #37363a 0%, #353637 100%);
+}
+
+@utility gradient-blue {
+    background: linear-gradient(180deg, #232839 0%, #12141d 100%);
+}
+
+@utility bg-pattern {
+    background-image: radial-gradient(circle at top, rgba(214, 224, 255, 0.05), transparent 58%);
+}
+
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+    * {
+        @apply border-border outline-ring/50;
     }
-  body {
-    @apply bg-background text-foreground;
+
+    body {
+        @apply bg-background text-foreground;
     }
-  html {
-    @apply font-sans;
+
+    html {
+        @apply font-sans;
+    }
+
+    .hide-scrollbar::-webkit-scrollbar {
+        width: 0px;
+        height: 0px;
+        border-radius: 0px;
+    }
+
+    .hide-scrollbar::-webkit-scrollbar-track,
+    .hide-scrollbar::-webkit-scrollbar-thumb,
+    .hide-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: transparent;
+        border-radius: 0px;
+    }
+}
+
+@layer components {
+    .form-btn {
+        @apply bg-light-100 text-dark-100 hover:bg-light-300 inline-flex min-h-11 w-full items-center justify-center rounded-xl px-6 py-2.5 text-sm font-semibold transition-colors;
+    }
+
+    .form-input {
+        @apply bg-dark-100/75 text-light-300 placeholder:text-light-700/65 border-light-100/10 min-h-11 w-full rounded-xl border text-sm font-normal transition-colors focus-visible:border-light-100/30 focus-visible:ring-2 focus-visible:ring-light-100/15;
+    }
+
+    /* Book Card */
+    .book-title {
+        @apply xs:text-xl mt-2 line-clamp-1 text-base font-semibold text-white;
+    }
+
+    .book-genre {
+        @apply text-light-100 xs:text-base mt-1 line-clamp-1 text-sm italic;
+    }
+
+    .book-loaned {
+        @apply max-xs:justify-center flex flex-row items-center gap-1;
+    }
+
+    .book-btn {
+        @apply bg-dark-600 font-bebas-neue text-primary mt-3 min-h-14 w-full text-base;
+    }
+
+    /* Borrowed Book */
+    .borrowed-book {
+        @apply gradient-vertical xs:w-min relative w-full rounded-2xl p-5;
+    }
+
+    .borrowed-book_cover {
+        @apply flex w-full items-center justify-center rounded-lg px-10 py-4 lg:px-16;
+    }
+
+    /* Book Cover */
+    .book-cover_extra_small {
+        @apply h-10 w-[28.95px];
+    }
+
+    .book-cover_small {
+        @apply h-[76px] w-[55px];
+    }
+
+    .book-cover_medium {
+        @apply h-[199px] w-[144px];
+    }
+
+    .book-cover_regular {
+        @apply xs:w-[174px] xs:h-[239px] h-[169px] w-[114px];
+    }
+
+    .book-cover_wide {
+        @apply xs:w-[296px] xs:h-[404px] h-[354px] w-[256px];
+    }
+
+    /* Book List */
+    .book-list {
+        @apply max-xs:justify-between xs:gap-10 mt-10 flex flex-wrap gap-5;
+    }
+
+    /* Book Overview */
+    .book-overview {
+        @apply flex flex-col-reverse items-center gap-12 sm:gap-32 xl:flex-row xl:gap-8;
+    }
+
+    .book-overview h1 {
+        @apply text-5xl font-semibold text-white md:text-7xl;
+    }
+
+    .book-info {
+        @apply text-light-100 mt-7 flex flex-row flex-wrap gap-4 text-xl;
+    }
+
+    .book-copies {
+        @apply mt-1 flex flex-row flex-wrap gap-4;
+    }
+
+    .book-copies p {
+        @apply text-light-100 text-xl;
+    }
+
+    .book-copies p span {
+        @apply text-primary ml-2 font-semibold;
+    }
+
+    .book-description {
+        @apply text-light-100 mt-2 text-justify text-xl;
+    }
+
+    .book-overview_btn {
+        @apply bg-primary text-dark-100 hover:bg-primary/90 mt-4 min-h-14 w-fit max-md:w-full;
+    }
+
+    /* File Upload */
+    .upload-btn {
+        @apply flex min-h-14 w-full items-center justify-center gap-1.5 rounded-md;
+    }
+
+    .upload-filename {
+        @apply mt-1 text-center text-xs;
+    }
+
+    .progress {
+        @apply font-bebas-neue text-light-100 rounded-full bg-green-800 p-0.5 text-center text-[8px] leading-none font-bold;
+    }
+
+    /* Search */
+    .search {
+        @apply bg-dark-300 relative mt-10 flex min-h-14 w-full items-center rounded-xl px-4;
+    }
+
+    .search-input {
+        @apply text-white placeholder:text-light-100 w-full border-none font-bold placeholder:font-normal focus-visible:ring-0 focus-visible:shadow-none;
+    }
+
+    /* Book Receipt */
+    .book-receipt_admin-btn {
+        @apply bg-light-300 text-primary-admin hover:bg-light-300/80 rounded-md font-semibold;
+    }
+
+    /* Book Ticket */
+    #book-ticket {
+        @apply bg-dark-300 relative mt-10 hidden w-[544px] overflow-hidden py-8;
+    }
+
+    #book-ticket #book-details div {
+        @apply border-light-100/10 space-y-1 rounded-md border p-3;
+    }
+
+    #book-ticket #book-details div p:first-child {
+        @apply text-light-700 text-xs;
+    }
+
+    #book-ticket #book-details div p:last-child {
+        @apply text-sm font-bold text-white;
+    }
+
+    #book-ticket #book-divider div:first-child {
+        @apply absolute top-1/2 -left-3.5 size-7 -translate-y-1/2 rounded-full bg-black;
+    }
+
+    #book-ticket #book-divider div:last-child {
+        @apply absolute top-1/2 -right-3.5 size-7 -translate-y-1/2 rounded-full bg-black;
+    }
+
+    .book-ticket-circles {
+        @apply absolute inset-x-0 -bottom-6 flex flex-row gap-1.5;
+    }
+
+    /* Not Found */
+    #not-found {
+        @apply flex w-full flex-col items-center justify-center text-center;
+    }
+
+    #not-found h4 {
+        @apply mt-6 text-2xl font-semibold text-white;
+    }
+
+    #not-found p {
+        @apply text-light-100 mt-1 w-[360px];
+    }
+
+    .not-found-btn {
+        @apply bg-primary font-bebas-neue text-dark-100 hover:bg-primary/90 mt-6 min-h-12 min-w-[360px] text-xl;
+    }
+
+    /* Pagination */
+    #pagination {
+        @apply flex flex-row justify-end gap-3;
+    }
+
+    .pagination-btn_light {
+        @apply bg-light-300 text-dark-300 hover:bg-light-300/70;
+    }
+
+    .pagination-btn_dark {
+        @apply bg-dark-300 hover:bg-dark-100;
+    }
+
+    #pagination p {
+        @apply inline-flex items-center rounded-md px-4 py-1.5 text-center text-sm font-semibold;
+    }
+
+    /* Sort */
+    .select-trigger {
+        @apply bg-dark-300 text-light-100 border-dark-100 h-10 w-40 px-4;
+    }
+
+    .select-content {
+        @apply bg-dark-300 text-light-100 border-dark-100;
+    }
+
+    .select-item {
+        @apply focus:bg-dark-600 focus:text-light-100;
+    }
+
+    /* Auth */
+    .auth-container {
+        @apply text-light-100 bg-dark-100 relative flex min-h-screen flex-col-reverse sm:flex-row;
+    }
+
+    .auth-form {
+        @apply bg-pattern bg-dark-100 relative z-10 flex min-h-screen flex-1 items-center justify-center px-5 py-10 sm:px-8 lg:px-12;
+    }
+
+    .auth-box {
+        @apply gradient-vertical border-light-100/10 mx-auto flex w-full max-w-md flex-col gap-6 rounded-2xl border p-7 shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-9;
+    }
+
+    .auth-illustration {
+        @apply bg-dark-100 border-light-100/8 relative hidden overflow-hidden sm:sticky sm:top-0 sm:flex sm:h-screen sm:flex-1 sm:items-center sm:justify-center sm:border-l;
+    }
+
+    /* Root */
+    .root-container {
+        @apply bg-pattern bg-dark-100 xs:px-10 flex min-h-screen flex-1 flex-col bg-cover bg-top px-5 md:px-16;
+    }
+
+    /* Book Details */
+    .book-details {
+        @apply mt-16 mb-20 flex flex-col gap-16 lg:mt-36 lg:flex-row;
+    }
+
+    .book-details h3 {
+        @apply text-primary text-xl font-semibold;
+    }
+
+    /* Library */
+    .library {
+        @apply mx-auto flex w-full max-w-xl flex-col text-center;
+    }
+
+    .library-subtitle {
+        @apply text-light-100 text-lg font-semibold uppercase;
+    }
+
+    .library-title {
+        @apply xs:text-5xl mt-2 text-3xl font-semibold text-white;
     }
 }
