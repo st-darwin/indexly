@@ -15,8 +15,10 @@
     --color-dark-300: #1a1d29;
     --color-dark-600: #2b3044;
     --color-light-100: #d6e0ff;
+    --color-light-200: #e5ecff;
     --color-light-300: #f4f6f8;
     --color-light-700: #8d96b0;
+    --color-primary: var(--color-light-100);
     --color-primary-admin: #2563eb;
 
     --color-sidebar-ring: var(--sidebar-ring);
@@ -43,11 +45,10 @@
     --color-secondary-foreground: var(--secondary-foreground);
     --color-secondary: var(--secondary);
     --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
     --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
+    --color-popover-foreground: var(--popover-foreground);
     --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
     --radius-sm: calc(var(--radius) * 0.6);
@@ -141,7 +142,9 @@
 }
 
 @utility bg-pattern {
-    background-image: radial-gradient(circle at top, rgba(214, 224, 255, 0.05), transparent 58%);
+    background-image:
+        radial-gradient(circle at 50% 0%, rgba(214, 224, 255, 0.08), transparent 55%),
+        radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.07), transparent 45%);
 }
 
 @layer base {
@@ -150,7 +153,7 @@
     }
 
     body {
-        @apply bg-background text-foreground;
+        @apply bg-dark-100 text-light-300 antialiased selection:bg-light-100/20 selection:text-white;
     }
 
     html {
@@ -182,24 +185,24 @@
 
     /* Book Card */
     .book-title {
-        @apply xs:text-xl mt-2 line-clamp-1 text-base font-semibold text-white;
+        @apply xs:text-lg mt-2 line-clamp-1 text-base font-semibold tracking-tight text-white;
     }
 
     .book-genre {
-        @apply text-light-100 xs:text-base mt-1 line-clamp-1 text-sm italic;
+        @apply text-light-700 xs:text-sm mt-0.5 line-clamp-1 text-xs italic;
     }
 
     .book-loaned {
-        @apply max-xs:justify-center flex flex-row items-center gap-1;
+        @apply max-xs:justify-center flex flex-row items-center gap-2;
     }
 
     .book-btn {
-        @apply bg-dark-600 font-bebas-neue text-primary mt-3 min-h-14 w-full text-base;
+        @apply bg-dark-600/90 border border-light-100/10 font-bebas-neue text-light-100 hover:bg-dark-600 hover:border-light-100/20 mt-3 min-h-11 w-full tracking-wider text-base transition-colors;
     }
 
     /* Borrowed Book */
     .borrowed-book {
-        @apply gradient-vertical xs:w-min relative w-full rounded-2xl p-5;
+        @apply gradient-vertical border border-light-100/10 xs:w-min relative w-full rounded-2xl p-5;
     }
 
     .borrowed-book_cover {
@@ -229,40 +232,40 @@
 
     /* Book List */
     .book-list {
-        @apply max-xs:justify-between xs:gap-10 mt-10 flex flex-wrap gap-5;
+        @apply max-xs:justify-between xs:gap-8 mt-6 flex flex-wrap gap-2;
     }
 
     /* Book Overview */
     .book-overview {
-        @apply flex flex-col-reverse items-center gap-12 sm:gap-32 xl:flex-row xl:gap-8;
+        @apply flex flex-col-reverse items-center gap-12 sm:gap-20 xl:flex-row xl:items-start xl:gap-12;
     }
 
     .book-overview h1 {
-        @apply text-5xl font-semibold text-white md:text-7xl;
+        @apply text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl;
     }
 
     .book-info {
-        @apply text-light-100 mt-7 flex flex-row flex-wrap gap-4 text-xl;
+        @apply text-light-100/90 flex flex-row flex-wrap items-center gap-3.5 text-base sm:text-lg;
     }
 
     .book-copies {
-        @apply mt-1 flex flex-row flex-wrap gap-4;
+        @apply flex flex-row flex-wrap gap-3;
     }
 
     .book-copies p {
-        @apply text-light-100 text-xl;
+        @apply text-light-700 text-sm sm:text-base;
     }
 
     .book-copies p span {
-        @apply text-primary ml-2 font-semibold;
+        @apply text-light-100 ml-1.5 font-semibold;
     }
 
     .book-description {
-        @apply text-light-100 mt-2 text-justify text-xl;
+        @apply text-light-700 max-w-2xl text-base leading-relaxed sm:text-lg;
     }
 
     .book-overview_btn {
-        @apply bg-primary text-dark-100 hover:bg-primary/90 mt-4 min-h-14 w-fit max-md:w-full;
+        @apply bg-light-100 text-dark-100 hover:bg-light-300 inline-flex min-h-12 w-fit items-center gap-2.5 rounded-xl px-6 font-semibold shadow-[0_12px_30px_rgba(214,224,255,0.14)] transition-all max-md:w-full max-md:justify-center;
     }
 
     /* File Upload */
@@ -280,11 +283,11 @@
 
     /* Search */
     .search {
-        @apply bg-dark-300 relative mt-10 flex min-h-14 w-full items-center rounded-xl px-4;
+        @apply bg-dark-300/80 border border-light-100/10 relative mt-10 flex min-h-14 w-full items-center rounded-xl px-4 transition-colors focus-within:border-light-100/25;
     }
 
     .search-input {
-        @apply text-white placeholder:text-light-100 w-full border-none font-bold placeholder:font-normal focus-visible:ring-0 focus-visible:shadow-none;
+        @apply text-white placeholder:text-light-700 w-full border-none font-medium placeholder:font-normal focus-visible:ring-0 focus-visible:shadow-none;
     }
 
     /* Book Receipt */

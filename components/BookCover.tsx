@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 import BookCoverSvg from "@/components/BookCoverSvg";
 import Image from "next/image";
 
-
 type BookCoverVariant = "extraSmall" | "small" | "medium" | "regular" | "wide";
 
 const variantStyles: Record<BookCoverVariant, string> = {
@@ -24,7 +23,6 @@ interface Props {
 }
 
 const BookCover = ({
-  // default props
   className,
   variant = "regular",
   coverColor = "#012B48",
@@ -33,7 +31,7 @@ const BookCover = ({
   return (
     <div
       className={cn(
-        "relative transition-all duration-300",
+        "relative select-none transition-all duration-300",
         variantStyles[variant],
         className,
       )}
@@ -41,13 +39,19 @@ const BookCover = ({
       <BookCoverSvg coverColor={coverColor} />
 
       <div
-        className="absolute z-10"
+        className="absolute z-10 overflow-hidden rounded-r-sm shadow-[8px_12px_24px_rgba(0,0,0,0.45)]"
         style={{ left: "12%", width: "87.5%", height: "88%" }}
       >
-        <Image src={coverImage} alt="Book cover" fill className="rounded-sm object-cover" loading="lazy" />
-     
+        <Image
+          src={coverImage}
+          alt="Book cover"
+          fill
+          className="object-cover"
+          loading="lazy"
+        />
       </div>
     </div>
   );
 };
+
 export default BookCover;

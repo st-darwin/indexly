@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+
+// requirements for the inputs 
+
 export const signUpSchema = z.object({
   fullName: z.string().min(3).max(100),
   email: z.string().email(),

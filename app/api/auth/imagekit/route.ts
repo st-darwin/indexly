@@ -10,6 +10,7 @@ const {
 
 export async function GET() {
     // to get the token , signature and expire 
+    
   const authParams = getUploadAuthParams({
     privateKey,
     publicKey,
